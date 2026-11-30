@@ -35,6 +35,7 @@ const en: Content = {
     stackLabel: "Stack",
     metricsLabel: "By the numbers",
     highlightLabel: "Highlight",
+    liveStatus: { online: "Online", maintenance: "Under maintenance", checked: "checked at {time}" },
     statusLabels: {
       inUse: "In use",
       live: "Live",

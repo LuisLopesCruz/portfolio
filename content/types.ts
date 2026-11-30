@@ -93,6 +93,8 @@ export interface Content {
     metricsLabel: string;
     highlightLabel: string;
     statusLabels: Record<Status, string>;
+    /** Status ao vivo dos sistemas no ar ({time} = hora da checagem). */
+    liveStatus: { online: string; maintenance: string; checked: string };
     externalLinkHint: string;
     imagePlaceholder: string;
     /** Botão que abre e fecha o resto das funcionalidades. */

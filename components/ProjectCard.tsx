@@ -1,4 +1,5 @@
 import ProjectGallery from "./ProjectGallery";
+import LiveStatus from "./LiveStatus";
 import FsmDiagram from "./FsmDiagram";
 import type { ProjectFacts } from "@/content/shared";
 import type { Content, ProjectText, Status } from "@/content/types";
@@ -113,6 +114,7 @@ export default function ProjectCard({
             {facts.name}
           </h3>
           <StatusBadge status={facts.status} label={labels.statusLabels[facts.status]} />
+          {facts.status === "live" && facts.link ? <LiveStatus id={facts.id} text={labels.liveStatus} /> : null}
         </div>
 
         <div className="mt-6">

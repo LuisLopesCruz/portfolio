@@ -1,4 +1,5 @@
 import Image from "next/image";
+import LiveStatus from "./LiveStatus";
 import { OTHER_WORKS } from "@/content/shared";
 import type { Content } from "@/content/types";
 import { StatusBadge } from "./ProjectCard";
@@ -38,6 +39,7 @@ export default function OtherWorks({ content }: { content: Content }) {
                   <span className="flex flex-wrap items-center gap-x-3 gap-y-2">
                     <span className="text-lg font-extrabold tracking-[-0.03em] text-fg">{text.name}</span>
                     <StatusBadge status={work.status} label={projects.statusLabels[work.status]} />
+                    {work.status === "live" && !internal ? <LiveStatus id={work.id} text={projects.liveStatus} /> : null}
                   </span>
                   <span className="mt-3 block text-sm leading-relaxed text-muted">{text.description}</span>
                   <span className="mt-5 flex flex-wrap gap-2">
