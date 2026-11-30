@@ -88,6 +88,45 @@ section[id] {
   scroll-margin-top: var(--header-h);
 }
 
+/* ---------- Transição entre páginas ----------
+ * Troca de página e de idioma com esmaecido em vez de piscar (View Transitions
+ * entre documentos, só CSS). Navegadores sem suporte trocam como antes, e com
+ * "reduzir movimento" nada anima. O cabeçalho fica parado e o destaque do
+ * idioma desliza até o novo idioma. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  [data-site-header] {
+    view-transition-name: site-header;
+  }
+  .lang-active {
+    view-transition-name: lang-active;
+  }
+  ::view-transition-old(root) {
+    animation: vt-out 160ms ease-out both;
+  }
+  ::view-transition-new(root) {
+    animation: vt-in 320ms var(--ease) both;
+  }
+  ::view-transition-group(site-header),
+  ::view-transition-group(lang-active) {
+    animation-duration: 320ms;
+    animation-timing-function: var(--ease);
+  }
+}
+@keyframes vt-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes vt-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
 :focus-visible {
   outline: 2px solid var(--cyan);
   outline-offset: 4px;

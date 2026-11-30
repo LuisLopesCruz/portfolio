@@ -91,7 +91,7 @@ export default function ArticlePage({ content, article }: { content: Content; ar
         </article>
       </main>
 
-      <footer className="relative z-10 border-t border-line">
+      <footer id="site-footer" className="relative z-10 border-t border-line">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-7 font-mono text-[11px] tracking-[0.1em] text-faint uppercase sm:flex-row sm:justify-between sm:px-6">
           <p>
             © {year} {PERSON.name}

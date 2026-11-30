@@ -19,3 +19,20 @@ else{var l=((navigator.languages&&navigator.languages[0])||navigator.language||"
 if(l.indexOf("en")===0)t="/en";else if(l.indexOf("es")===0)t="/es";}
 if(t)location.replace(t+location.search+location.hash);
 }catch(e){}})();`;
+
+/**
+ * Roda no <head> de todas as páginas. Depois de trocar de idioma, segura o primeiro
+ * quadro até a página inteira chegar (só nesse caso) e rola para o mesmo ponto antes
+ * de a transição mostrar a página nova. O ScrollRestore corrige de novo depois das fontes.
+ */
+export const SWITCH_SCROLL_SCRIPT = `(function(){try{
+var raw=sessionStorage.getItem("${SWITCH_POSITION_KEY}");
+if(!raw||location.hash)return;
+var l=document.createElement("link");l.rel="expect";l.href="#site-footer";l.setAttribute("blocking","render");document.head.appendChild(l);
+addEventListener("pagereveal",function(){try{
+var p=JSON.parse(raw),el=document.getElementById(p.id);if(!el)return;
+var h=document.querySelector("[data-site-header]");
+var top=el.getBoundingClientRect().top+scrollY+p.ratio*el.offsetHeight-(h?h.offsetHeight:0)-1;
+scrollTo({top:Math.max(0,top),behavior:"instant"});
+}catch(e){}},{once:true});
+}catch(e){}})();`;

@@ -17,7 +17,9 @@ function currentPosition(): { id: string; ratio: number } | null {
   for (const el of document.querySelectorAll<HTMLElement>("[data-anchor][id]")) {
     const id = el.id;
     const top = el.getBoundingClientRect().top + window.scrollY;
-    if (top <= y) {
+    // Só vale a âncora que contém o ponto (a mais interna, que vem por último).
+    // Uma âncora que já terminou acima da tela levaria ao fim dela, não a este ponto.
+    if (top <= y && y < top + el.offsetHeight) {
       const ratio = Math.min(1, Math.max(0, (y - top) / Math.max(1, el.offsetHeight)));
       found = { id, ratio };
     }
@@ -74,7 +76,7 @@ export default function LanguageSwitcher({
                 onClick={(e) => onSelect(e, locale)}
                 className={
                   active
-                    ? "inline-block rounded-full bg-accent px-2.5 py-1.5 font-medium text-on-accent"
+                    ? "lang-active inline-block rounded-full bg-accent px-2.5 py-1.5 font-medium text-on-accent"
                     : "inline-block rounded-full px-2.5 py-1.5 text-muted transition-colors hover:text-fg"
                 }
               >

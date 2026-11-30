@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import "@/app/globals.css";
 import { CONTENT } from "@/content";
 import type { Locale } from "@/content/types";
-import { FIRST_VISIT_REDIRECT_SCRIPT } from "@/lib/locale-storage";
+import { FIRST_VISIT_REDIRECT_SCRIPT, SWITCH_SCROLL_SCRIPT } from "@/lib/locale-storage";
 
 const manrope = Manrope({
   subsets: ["latin"],
@@ -45,6 +45,7 @@ export default function RootDocument({
           <script dangerouslySetInnerHTML={{ __html: FIRST_VISIT_REDIRECT_SCRIPT }} />
         )}
         <script dangerouslySetInnerHTML={{ __html: MOTION_FLAG_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: SWITCH_SCROLL_SCRIPT }} />
       </head>
       <body className="min-h-screen bg-bg font-sans text-fg antialiased">
         {children}
