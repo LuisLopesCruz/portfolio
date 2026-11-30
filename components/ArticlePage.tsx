@@ -101,7 +101,7 @@ export default function ArticlePage({ content, article }: { content: Content; ar
             <a href={casePath(content.locale)} className="transition-colors hover:text-cyan">
               {CASE[content.locale].footerLink}
             </a>
-            <CookiePreferencesButton label={footer.cookies} />
+            <CookiePreferencesButton label={footer.cookies} optOut={footer.optOut} />
           </p>
         </div>
       </footer>

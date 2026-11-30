@@ -17,5 +17,5 @@ var t=null;
 if(s){if(s==="en")t="/en";else if(s==="es")t="/es";}
 else{var l=((navigator.languages&&navigator.languages[0])||navigator.language||"").toLowerCase();
 if(l.indexOf("en")===0)t="/en";else if(l.indexOf("es")===0)t="/es";}
-if(t)location.replace(t+location.hash);
+if(t)location.replace(t+location.search+location.hash);
 }catch(e){}})();`;

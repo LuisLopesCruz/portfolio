@@ -360,7 +360,7 @@ export default function DashboardPage({ content }: { content: Content }) {
             <a href={casePath(content.locale)} className="transition-colors hover:text-cyan">
               {CASE[content.locale].footerLink}
             </a>
-            <CookiePreferencesButton label={content.footer.cookies} />
+            <CookiePreferencesButton label={content.footer.cookies} optOut={content.footer.optOut} />
           </p>
         </div>
       </footer>

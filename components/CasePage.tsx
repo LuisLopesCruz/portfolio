@@ -292,7 +292,7 @@ export default function CasePage({ content }: { content: Content }) {
           </p>
           <p className="flex flex-wrap items-center gap-x-4 gap-y-1">
             <span>{content.footer.builtWith}</span>
-            <CookiePreferencesButton label={content.footer.cookies} />
+            <CookiePreferencesButton label={content.footer.cookies} optOut={content.footer.optOut} />
           </p>
         </div>
       </footer>

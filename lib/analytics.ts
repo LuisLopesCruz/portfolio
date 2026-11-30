@@ -6,6 +6,59 @@
  * mas guarda um identificador no navegador: por isso só carrega com o "Aceitar".
  */
 
+/**
+ * "Não me conte": abrir o site com ?nao-contar marca este navegador, que deixa de
+ * contar na Vercel e no Amplitude. Serve para o Luis não inflar as próprias visitas.
+ */
+export const OPT_OUT_PARAM = "nao-contar";
+const OPT_OUT_KEY = "analytics-opt-out";
+export const OPT_OUT_EVENT = "analytics-opt-out-change";
+
+/** Liga a marca se o endereço trouxer ?nao-contar. Devolve true quando acabou de ligar. */
+export function applyOptOutFromUrl(): boolean {
+  try {
+    const url = new URL(location.href);
+    if (!url.searchParams.has(OPT_OUT_PARAM)) return false;
+    localStorage.setItem(OPT_OUT_KEY, new Date().toISOString());
+    url.searchParams.delete(OPT_OUT_PARAM);
+    history.replaceState(history.state, "", url.pathname + url.search + url.hash);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export function isOptedOut(): boolean {
+  try {
+    return new URLSearchParams(location.search).has(OPT_OUT_PARAM) || localStorage.getItem(OPT_OUT_KEY) !== null;
+  } catch {
+    return false;
+  }
+}
+
+export function clearOptOut() {
+  try {
+    localStorage.removeItem(OPT_OUT_KEY);
+  } catch {
+    /* sem armazenamento: nada a desfazer */
+  }
+  window.dispatchEvent(new Event(OPT_OUT_EVENT));
+}
+
+/** Lighthouse, PageSpeed e navegadores automáticos (testes) não contam como visita. */
+export function isAutomated(): boolean {
+  try {
+    return navigator.webdriver === true || /HeadlessChrome|Chrome-Lighthouse|Lighthouse|PageSpeed|Puppeteer|Playwright/i.test(navigator.userAgent);
+  } catch {
+    return false;
+  }
+}
+
+/** Só mede quem não marcou "não me conte" e não é um teste automático. */
+export function shouldMeasure(): boolean {
+  return !isOptedOut() && !isAutomated();
+}
+
 /** Chave pública do projeto no Amplitude (fica no código do site por natureza; não é segredo). */
 export const AMPLITUDE_API_KEY = "0ff86441d30d6ffbb7abb5aa482b348d";
 
@@ -48,7 +101,7 @@ function isProductionSite() {
 
 /** Carrega e inicia o Amplitude (uma vez). Sem chave configurada ou fora do site oficial, não faz nada. */
 export function startAmplitude() {
-  if (!AMPLITUDE_API_KEY || !isProductionSite()) return Promise.resolve(null);
+  if (!AMPLITUDE_API_KEY || !isProductionSite() || !shouldMeasure()) return Promise.resolve(null);
   if (!started) {
     started = import("@amplitude/analytics-browser").then((amplitude) => {
       amplitude.init(AMPLITUDE_API_KEY, {

@@ -413,6 +413,7 @@ const en: Content = {
   footer: {
     builtWith: "Built with Claude Code.",
     cookies: "Cookies",
+    optOut: { on: "Not counting this browser", undo: "count it again" },
   },
   consent: {
     title: "Cookies",
@@ -420,6 +421,7 @@ const en: Content = {
     accept: "Accept",
     decline: "Decline",
     close: "Close",
+    optOutDone: "Done: this browser no longer counts as a visit.",
   },
 };
 

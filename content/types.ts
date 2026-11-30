@@ -143,7 +143,9 @@ export interface Content {
   footer: {
     builtWith: string;
     cookies: string;
+    /** Só aparece no navegador marcado com ?nao-contar. */
+    optOut: { on: string; undo: string };
   };
   /** Aviso de cookies do Amplitude. */
-  consent: { title: string; text: string; accept: string; decline: string; close: string };
+  consent: { title: string; text: string; accept: string; decline: string; close: string; optOutDone: string };
 }
