@@ -13,19 +13,19 @@ export const PAGESPEED_URL = `https://pagespeed.web.dev/analysis?url=${encodeURI
 
 /** Fatos do repositório (git log e PORTFOLIO_SPEC.md). */
 export const CASE_FACTS = {
-  asOf: "2026-11-25",
+  asOf: "2026-11-30",
   specLines: 366, // versão do primeiro commit, escrita para o Claude Code ler antes de criar qualquer arquivo
-  days: 11, // 15 a 25/11/2026
-  releases: 21, // commits na branch main, contando o desta página
+  days: 16, // 15 a 30/11/2026
+  releases: 25, // commits na branch main, contando o desta atualização
   languages: 3,
 };
 
 /** Mediana de 5 rodadas do Lighthouse 12 no site oficial, em cada formato. */
 export const LIGHTHOUSE = {
-  date: "2026-11-25",
+  date: "2026-11-30",
   runs: 5,
-  // Celular: desempenho 88, 95, 95, 96, 92; as outras notas 100 em todas as rodadas.
-  mobile: { performance: 95, accessibility: 100, bestPractices: 100, seo: 100 },
+  // Celular: desempenho 95, 96, 99, 98, 96; as outras notas 100 em todas as rodadas.
+  mobile: { performance: 96, accessibility: 100, bestPractices: 100, seo: 100 },
   // Desktop: 100 em todas as notas nas 5 rodadas.
   desktop: { performance: 100, accessibility: 100, bestPractices: 100, seo: 100 },
 };
@@ -115,6 +115,16 @@ const pt: CaseText = {
         title: "Hero com o método",
         text: "Esfera de partículas que se reorganiza na rede das cinco etapas de como trabalho, e a quinta etapa: Evoluo.",
       },
+      {
+        date: "30/11",
+        title: "Só visitas reais",
+        text: "Testes automáticos e os meus próprios acessos deixaram de contar, e o histórico recomeçou do zero, com uma visita de teste descontada.",
+      },
+      {
+        date: "30/11",
+        title: "Acabamento e prova ao vivo",
+        text: "Transições suaves entre páginas, a troca de idioma voltando ao mesmo ponto e o status ao vivo dos sistemas no ar, checado a cada 10 minutos.",
+      },
     ],
   },
   story: {
@@ -156,7 +166,7 @@ const pt: CaseText = {
       { topic: "Tema", spec: "Claro, com escuro opcional e uma cor de destaque.", now: "Escuro único, azul-petróleo com ciano." },
       { topic: "Método", spec: "Quatro etapas.", now: "Cinco etapas: acompanhar o uso real virou parte do trabalho." },
       { topic: "Conteúdo", spec: "Cinco projetos.", now: "Cinco projetos, outros trabalhos, dois artigos e um painel de dados públicos." },
-      { topic: "Medição", spec: "Sem analytics pago.", now: "Contagem sem cookies e, só com aceite, medição gratuita de cliques e cidades." },
+      { topic: "Medição", spec: "Sem analytics pago.", now: "Contagem sem cookies e só de visitas reais; com aceite, medição gratuita de cliques e cidades." },
     ],
   },
   quality: {
@@ -171,6 +181,8 @@ const pt: CaseText = {
       "Animações pausam fora da tela e respeitam “reduzir movimento”.",
       "Sem rolagem lateral de 320 a 1.440 pixels de largura.",
       "Nenhum dado real de clientes nas imagens.",
+      "Os sistemas no ar mostram se estão respondendo, com checagem pelo servidor a cada 10 minutos.",
+      "Só visitas reais contam: testes automáticos e os meus próprios acessos ficam de fora.",
     ],
   },
   stack: {
@@ -231,6 +243,16 @@ const en: CaseText = {
         title: "A hero that shows the method",
         text: "A particle sphere that rearranges into the network of the five steps of how I work, plus the fifth step: I evolve it.",
       },
+      {
+        date: "Nov 30",
+        title: "Only real visits",
+        text: "Automated tests and my own visits stopped counting, and the history started over from zero, with one test visit subtracted.",
+      },
+      {
+        date: "Nov 30",
+        title: "Finishing touches and live proof",
+        text: "Smooth transitions between pages, language switching that keeps your place, and live status for the systems in production, checked every 10 minutes.",
+      },
     ],
   },
   story: {
@@ -272,7 +294,7 @@ const en: CaseText = {
       { topic: "Theme", spec: "Light, with an optional dark mode and one accent color.", now: "Dark only, petrol blue with cyan." },
       { topic: "Method", spec: "Four steps.", now: "Five steps: following real usage became part of the work." },
       { topic: "Content", spec: "Five projects.", now: "Five projects, other work, two articles and a public-data dashboard." },
-      { topic: "Analytics", spec: "No paid analytics.", now: "Cookieless counts and, only with consent, free click and city analytics." },
+      { topic: "Analytics", spec: "No paid analytics.", now: "Cookieless counts of real visits only; with consent, free click and city analytics." },
     ],
   },
   quality: {
@@ -287,6 +309,8 @@ const en: CaseText = {
       "Animations pause off-screen and respect “reduce motion”.",
       "No horizontal scrolling from 320 to 1,440 pixels wide.",
       "No real client data in any image.",
+      "Systems in production show whether they are responding, checked by the server every 10 minutes.",
+      "Only real visits count: automated tests and my own visits are left out.",
     ],
   },
   stack: {
@@ -347,6 +371,16 @@ const es: CaseText = {
         title: "Un hero que muestra el método",
         text: "Una esfera de partículas que se reorganiza en la red de las cinco etapas de cómo trabajo, y la quinta etapa: Evoluciono.",
       },
+      {
+        date: "30/11",
+        title: "Solo visitas reales",
+        text: "Las pruebas automáticas y mis propios accesos dejaron de contar, y el historial empezó de cero, con una visita de prueba descontada.",
+      },
+      {
+        date: "30/11",
+        title: "Acabado y prueba en vivo",
+        text: "Transiciones suaves entre páginas, el cambio de idioma que vuelve al mismo punto y el estado en vivo de los sistemas publicados, verificado cada 10 minutos.",
+      },
     ],
   },
   story: {
@@ -388,7 +422,7 @@ const es: CaseText = {
       { topic: "Tema", spec: "Claro, con oscuro opcional y un color de acento.", now: "Solo oscuro, azul petróleo con cian." },
       { topic: "Método", spec: "Cuatro etapas.", now: "Cinco etapas: acompañar el uso real pasó a ser parte del trabajo." },
       { topic: "Contenido", spec: "Cinco proyectos.", now: "Cinco proyectos, otros trabajos, dos artículos y un panel de datos públicos." },
-      { topic: "Medición", spec: "Sin analytics de pago.", now: "Conteo sin cookies y, solo con aceptación, medición gratuita de clics y ciudades." },
+      { topic: "Medición", spec: "Sin analytics de pago.", now: "Conteo sin cookies y solo de visitas reales; con aceptación, medición gratuita de clics y ciudades." },
     ],
   },
   quality: {
@@ -403,6 +437,8 @@ const es: CaseText = {
       "Las animaciones se pausan fuera de la pantalla y respetan “reducir movimiento”.",
       "Sin desplazamiento lateral de 320 a 1.440 píxeles de ancho.",
       "Ningún dato real de clientes en las imágenes.",
+      "Los sistemas publicados muestran si están respondiendo, con verificación del servidor cada 10 minutos.",
+      "Solo cuentan las visitas reales: las pruebas automáticas y mis propios accesos quedan fuera.",
     ],
   },
   stack: {

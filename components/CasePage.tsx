@@ -129,7 +129,7 @@ export default function CasePage({ content }: { content: Content }) {
             <div id="case-timeline">
               <SectionTitle>{t.timeline.title}</SectionTitle>
             </div>
-            <ol className="relative mt-8 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+            <ol className="relative mt-8 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
               {t.timeline.items.map((item, i) => (
                 <li key={item.title} className="bg-surface p-6">
                   <p className="font-mono text-xs tracking-[0.14em] text-cyan">
